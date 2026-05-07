@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm công việc mới</title>
+    <link rel="stylesheet" th:href="@{/static/style/index.css}">
+</head>
+<body>
+<div class="task-container form-container">
+    <h2>Thêm Công Việc Mới</h2>
+
+    <form th:action="@{/tasks/add}" th:object="${taskItem}" method="post">
+
+        <div class="form-group">
+            <label for="title">Tiêu đề công việc:</label>
+            <input type="text" id="title" th:field="*{title}" placeholder="Nhập tên công việc..."
+                   th:classappend="${#fields.hasErrors('title')} ? 'input-error' : ''">
+            <p class="error-msg" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="deadline">Hạn hoàn thành:</label>
+            <input type="date" id="deadline" th:field="*{deadline}"
+                   th:classappend="${#fields.hasErrors('deadline')} ? 'input-error' : ''">
+            <p class="error-msg" th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="priority">Mức độ ưu tiên:</label>
+            <select id="priority" th:field="*{priority}"
+                    th:classappend="${#fields.hasErrors('priority')} ? 'input-error' : ''">
+                <option value="" disabled selected>-- Chọn mức độ --</option>
+                <option th:each="p : ${T(com.ptit.taskweb.entity.enums.TaskPriority).values()}"
+                        th:value="${p}" th:text="${p}">
+                </option>
+            </select>
+            <p class="error-msg" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></p>
+        </div>
+
+        <div class="form-actions">
+            <a th:href="@{/tasks/}" class="btn btn-secondary">Quay lại</a>
+            <button type="submit" class="btn btn-primary">Lưu công việc</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

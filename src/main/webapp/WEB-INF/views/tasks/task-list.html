@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách công việc</title>
+    <link rel="stylesheet" th:href="@{/static/style/index.css}">
+</head>
+<body>
+<div class="task-container">
+    <div class="table-header">
+        <h2>Danh sách công việc</h2>
+        <a th:href="@{/tasks/add}" class="btn btn-add">+ Thêm công việc</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>STT</th>
+            <th>ID</th>
+            <th>Tiêu đề</th>
+            <th>Hạn hoàn thành</th>
+            <th>Mức độ ưu tiên</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task, index : ${tasks}">
+            <td th:text="${index.count}"></td>
+            <td th:text="${task.id}"></td>
+            <td th:text="${task.title}"></td>
+            <td th:text="${task.deadline}"></td>
+            <td title="Mức độ ưu tiên">
+                    <span th:classappend="${T(com.ptit.taskweb.util.PriorityUtils).getPriorityClass(task.priority)}"
+                          class="priority-badge"
+                          th:text="${task.priority}">
+                    </span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
